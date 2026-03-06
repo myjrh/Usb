@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - BoostifyX</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body class="dark">
+  <div class="app">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <h2>BoostifyX</h2>
+        <button class="close-sidebar" id="closeSidebar"><i class="fas fa-times"></i></button>
+      </div>
+      <ul class="sidebar-menu">
+        <li><a href="dashboard.html"><i class="fas fa-home"></i> Home</a></li>
+        <li><a href="#services"><i class="fas fa-cogs"></i> Services</a></li>
+        <li><a href="contact.html"><i class="fas fa-headset"></i> Customer Support</a></li>
+        <li><a href="deposit.html"><i class="fas fa-wallet"></i> Deposit</a></li>
+        <li><a href="terms.html"><i class="fas fa-file-contract"></i> Terms & Conditions</a></li>
+      </ul>
+      <div class="sidebar-footer">
+        <button id="logoutBtn" class="btn btn-outline">Logout</button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="main">
+      <header class="main-header">
+        <button class="menu-toggle" id="menuToggle"><i class="fas fa-bars"></i></button>
+        <div class="header-right">
+          <span id="userDisplay"></span>
+          <button id="themeToggle" class="theme-toggle"><i class="fas fa-moon"></i></button>
+        </div>
+      </header>
+
+      <div class="content">
+        <h1>Dashboard</h1>
+        <div class="welcome-card glass">
+          <p>Welcome, <span id="welcomeName">User</span>!</p>
+          <p>Your ID: <span id="userIdDisplay"></span></p>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card glass">
+            <h3>Balance</h3>
+            <p id="userBalance">0</p>
+          </div>
+          <div class="stat-card glass">
+            <h3>Notifications</h3>
+            <p id="notificationCount">0</p>
+          </div>
+        </div>
+
+        <!-- Notifications -->
+        <div class="notifications-section glass">
+          <h3>Recent Notifications</h3>
+          <ul id="notificationsList"></ul>
+        </div>
+
+        <!-- Order Form -->
+        <div class="order-section glass">
+          <h3>Place New Order</h3>
+          <form id="orderForm">
+            <select id="serviceSelect" required>
+              <option value="">Select Service</option>
+            </select>
+            <input type="url" id="link" placeholder="Public Link (e.g., Instagram post URL)" required>
+            <input type="number" id="quantity" placeholder="Quantity" required>
+            <input type="text" id="coupon" placeholder="Coupon Code (optional)">
+            <p>Price: <span id="priceDisplay">0</span></p>
+            <button type="submit" class="btn btn-primary">Place Order</button>
+          </form>
+        </div>
+
+        <!-- Order History -->
+        <div class="history-section glass">
+          <h3>Order History</h3>
+          <table id="orderTable">
+            <thead>
+              <tr><th>Service</th><th>Link</th><th>Quantity</th><th>Price</th><th>Status</th><th>Date</th></tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script type="module" src="firebase.js"></script>
+  <script type="module" src="script.js"></script>
+</body>
+</html>
